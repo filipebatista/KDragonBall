@@ -298,6 +298,7 @@ This app uses the [Dragon Ball API](https://web.dragonball-api.com/) created by 
 - [Dragon Ball API](https://web.dragonball-api.com/)
 - [Android KMP ViewModel Guide](https://developer.android.com/kotlin/multiplatform/viewmodel)
 - [Arrow Documentation](https://arrow-kt.io/)
+- [SKIE Documentation](https://skie.touchlab.co/)
 - [XcodeGen Documentation](https://github.com/yonaskolb/XcodeGen)
 - [Koin Documentation](https://insert-koin.io/)
 - [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
