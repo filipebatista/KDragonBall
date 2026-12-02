@@ -83,7 +83,7 @@ KDragonBall/
 ├── iosApp/                              # iOS application (SwiftUI)
 │   ├── iosApp/Views/                    # SwiftUI views
 │   ├── project.yml                      # XcodeGen configuration
-│   └── Podfile                          # CocoaPods dependencies
+│   └── (no Podfile: dependencies via SwiftPM, declared in shared/build.gradle.kts)
 └── gradle/libs.versions.toml            # Centralized version catalog
 ```
 
@@ -140,26 +140,25 @@ This project implements **Clean Architecture** with three distinct layers organi
 | kotlinx.serialization | JSON serialization |
 | Arrow | Functional error handling (Either) |
 | AndroidX ViewModel | KMP-compatible ViewModels |
-| SKIE | Swift/Kotlin interoperability |
 | Koin | Dependency injection |
 | Jetpack Compose | Android UI (Material 3) |
 | Jetpack Navigation | Android navigation |
 | SwiftUI | iOS UI |
 | Coil | Async image loading (Android) |
 | XcodeGen | iOS project generation |
-| CocoaPods | iOS dependency management |
+| Swift Package Manager | iOS dependency management (via Kotlin `swiftPMDependencies`) |
+| SKIE | Swift/Kotlin interoperability |
 
 ## Building
 
 ### Prerequisites
 
 - **Android**: Android Studio, JDK 17+
-- **iOS**: Xcode 15+, CocoaPods, XcodeGen
+- **iOS**: Xcode 15+, XcodeGen
 
 Install iOS tools:
 ```bash
 brew install xcodegen
-sudo gem install cocoapods
 ```
 
 ### Android
@@ -176,20 +175,17 @@ sudo gem install cocoapods
 
 ```bash
 # Build shared framework
-./gradlew :shared:linkPodDebugFrameworkIosSimulatorArm64
+./gradlew :shared:linkDebugFrameworkIosSimulatorArm64
 
 # Generate Xcode project (required after cloning or project.yml changes)
 cd iosApp
 xcodegen generate
 
-# Install CocoaPods dependencies
-pod install
-
-# Open workspace in Xcode
-open iosApp.xcworkspace
+# Open project in Xcode
+open iosApp.xcodeproj
 
 # Or build from command line
-xcodebuild -workspace iosApp.xcworkspace -scheme iosApp \
+xcodebuild -project iosApp.xcodeproj -scheme iosApp \
   -destination 'platform=iOS Simulator,name=iPhone 16' \
   -configuration Debug build
 ```
@@ -302,7 +298,6 @@ This app uses the [Dragon Ball API](https://web.dragonball-api.com/) created by 
 - [Dragon Ball API](https://web.dragonball-api.com/)
 - [Android KMP ViewModel Guide](https://developer.android.com/kotlin/multiplatform/viewmodel)
 - [Arrow Documentation](https://arrow-kt.io/)
-- [SKIE Documentation](https://skie.touchlab.co/)
 - [XcodeGen Documentation](https://github.com/yonaskolb/XcodeGen)
 - [Koin Documentation](https://insert-koin.io/)
 - [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
