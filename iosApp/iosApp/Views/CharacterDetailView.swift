@@ -349,7 +349,7 @@ struct FullscreenImageView: View {
                 case .success(let image):
                     image
                         .resizable()
-                        .aspectRatio(contentMode: .fit)
+                        .scaledToFit()
                         .scaleEffect(scale)
                         .offset(offset)
                         .gesture(
