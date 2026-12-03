@@ -28,6 +28,7 @@ import org.koin.core.component.inject
 val sharedModules =
     listOf(
         coreModule,
+        platformModule,
         characterModule,
         planetModule,
         transformationModule

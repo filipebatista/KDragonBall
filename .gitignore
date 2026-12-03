@@ -58,3 +58,12 @@ iosApp/generate_app_icon.py
 # Swift Package Manager
 iosApp/.build/
 iosApp/Package.resolved
+
+# SwiftPM / SourceKit-LSP build output (e.g. local Swift packages opened in an IDE)
+.build/
+.swiftpm/
+
+# SwiftPM import (KGP): commit only the lock file; the synthetic package is regenerated
+# on every build and the checkout is ignored by the plugin's own .gitignore
+.swiftpm-locks/*/swiftImport/*
+!.swiftpm-locks/*/swiftImport/Package.resolved

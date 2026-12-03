@@ -23,7 +23,6 @@ included:
 
 # Paths to exclude
 excluded:
-  - Pods
   - .build
   - build
   - DerivedData

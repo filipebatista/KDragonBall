@@ -7,7 +7,6 @@ options:
   generateEmptyDirectories: true
   groupSortPosition: top
   createIntermediateGroups: true
-  postGenCommand: pod install
 
 settings:
   base:
@@ -15,6 +14,10 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+
+packages:
+  KotlinMultiplatformLinkedPackage:
+    path: KotlinMultiplatformLinkedPackage
 
 targets:
   iosApp:
@@ -27,8 +30,22 @@ targets:
       - path: iosApp/Preview Content
         type: group
         buildPhase: none
+    dependencies:
+      - package: KotlinMultiplatformLinkedPackage
+    preBuildScripts:
+      - name: Compile Kotlin Framework
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
+            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \"YES\""
+            exit 0
+          fi
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
     settings:
       base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) \"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)\""
         INFOPLIST_FILE: iosApp/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.example.kdragonball.ios
         PRODUCT_NAME: KDragonBall
