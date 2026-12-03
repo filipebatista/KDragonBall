@@ -31,15 +31,17 @@ jobs:
     # Phase 1: Linting (parallel matrix)
     lint:
         name: Lint (${{ matrix.type }})
-        runs-on: ubuntu-latest
+        runs-on: ${{ matrix.os }}
         needs: validate-wrapper
         strategy:
             fail-fast: false
             matrix:
                 include:
                     -   type: kotlin
+                        os: ubuntu-latest
                         command: ./gradlew ktlintCheck --configuration-cache
                     -   type: swift
+                        os: macos-latest
                         command: cd iosApp && swiftlint lint --strict --reporter github-actions-logging
 
         steps:
@@ -58,22 +60,9 @@ jobs:
                 with:
                     cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-            -   name: Cache SwiftLint
-                if: matrix.type == 'swift'
-                uses: actions/cache@v4
-                with:
-                    path: /usr/local/bin/swiftlint
-                    key: swiftlint-0.57.0
-
             -   name: Install SwiftLint
                 if: matrix.type == 'swift'
-                run: |
-                    if [ ! -f /usr/local/bin/swiftlint ]; then
-                      curl -L https://github.com/realm/SwiftLint/releases/download/0.57.0/swiftlint_linux.zip -o swiftlint.zip
-                      unzip -o swiftlint.zip
-                      chmod +x swiftlint
-                      sudo mv swiftlint /usr/local/bin/
-                    fi
+                run: brew install swiftlint
 
             -   name: Run lint
                 run: ${{ matrix.command }}
