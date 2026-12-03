@@ -4,6 +4,12 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+// google-services.json is git-ignored; only apply the plugin when the file is present
+// so the project still builds without Firebase credentials.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.googleServices.get().pluginId)
+}
+
 android {
     namespace = "com.example.kdragonball.android"
     compileSdk = 34
